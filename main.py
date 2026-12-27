@@ -1,17 +1,37 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
 
 app = FastAPI(docs_url=None)
 
-@app.get("/", include_in_schema=True)
+# Enable CORS for React frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://react-deployment-khaki.vercel.app",
+        "http://localhost:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Home endpoint
+@app.get("/")
 def home():
-    return {"message": "FastAPI backend is running successfully"}
+    return {
+        "message": "FastAPI backend is running successfully"
+    }
 
-@app.get("/about", include_in_schema=True)
+# About endpoint
+@app.get("/about")
 def about():
-    return {"message": "Welcome to my FastAPI application"}
+    return {
+        "message": "Welcome to my FastAPI application"
+    }
 
+# Swagger documentation
 @app.get("/docs", include_in_schema=False)
 def custom_docs():
     return get_swagger_ui_html(
