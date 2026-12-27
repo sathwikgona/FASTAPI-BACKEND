@@ -5,11 +5,12 @@ from fastapi.openapi.docs import get_swagger_ui_html
 
 app = FastAPI(docs_url=None)
 
-# Enable CORS for React frontend
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "https://react-deployment-khaki.vercel.app",
+        "https://react-deployment-kjlc0uwbt-sathwikgona.vercel.app",
         "http://localhost:5173"
     ],
     allow_credentials=True,
@@ -17,21 +18,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Home endpoint
 @app.get("/")
 def home():
     return {
         "message": "FastAPI backend is running successfully"
     }
 
-# About endpoint
 @app.get("/about")
 def about():
     return {
         "message": "Welcome to my FastAPI application"
     }
 
-# Swagger documentation
 @app.get("/docs", include_in_schema=False)
 def custom_docs():
     return get_swagger_ui_html(
